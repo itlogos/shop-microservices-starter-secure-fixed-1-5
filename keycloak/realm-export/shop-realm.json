@@ -1,0 +1,50 @@
+{
+  "realm": "shop",
+  "enabled": true,
+
+  "clients": [
+    {
+      "clientId": "frontend",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["*"]
+    },
+    {
+      "clientId": "api-gateway",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true
+    }
+  ],
+
+  "roles": {
+    "realm": [
+      { "name": "ROLE_ADMIN", "description": "Administrator role", "composite": false },
+      { "name": "ROLE_CUSTOMER", "description": "Customer role", "composite": false }
+    ],
+    "client": { }
+  },
+
+  "users": [
+    {
+      "username": "admin1",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "admin1", "temporary": false }
+      ],
+      "realmRoles": ["ROLE_ADMIN"]
+    },
+    {
+      "username": "customer1",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "customer1", "temporary": false }
+      ],
+      "realmRoles": ["ROLE_CUSTOMER"]
+    }
+  ]
+}
