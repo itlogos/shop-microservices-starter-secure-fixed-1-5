@@ -11,12 +11,12 @@ spring:
     open-in-view: false
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
-security:
-  oauth2:
-    resourceserver:
-      jwt:
-        issuer-uri: ${OAUTH_ISSUER_URI:http://localhost:8085/realms/shop}
-        jwk-set-uri: ${OAUTH_JWK_SET_URI:http://localhost:8085/realms/shop/protocol/openid-connect/certs}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH_ISSUER_URI:http://localhost:8080/realms/shop}
+          jwk-set-uri: ${OAUTH_JWK_SET_URI:http://localhost:8080/realms/shop/protocol/openid-connect/certs}
 app:
-  securityDisabled: ${SECURITY_DISABLED:false}
+  security-disabled: ${APP_SECURITY_DISABLED:false}
   storeUrl: ${STORE_SERVICE_URL:http://localhost:8081}

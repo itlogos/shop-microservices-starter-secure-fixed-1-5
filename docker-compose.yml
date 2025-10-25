@@ -151,7 +151,9 @@ services:
       SPRING_DATASOURCE_PASSWORD: "store"
       SPRING_REDIS_HOST: "redis"
       SPRING_REDIS_PORT: "6379"
-      SECURITY_DISABLED: "true"
+      SECURITY_DISABLED: "false"
+      OAUTH_ISSUER_URI: "http://keycloak:8080/realms/shop"
+      OAUTH_JWK_SET_URI: "http://keycloak:8080/realms/shop/protocol/openid-connect/certs"
       SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
     restart: unless-stopped
 
@@ -167,7 +169,9 @@ services:
       SPRING_DATASOURCE_URL: "jdbc:postgresql://customer-db:5432/customerdb"
       SPRING_DATASOURCE_USERNAME: "customer"
       SPRING_DATASOURCE_PASSWORD: "customer"
-      SECURITY_DISABLED: "true"
+      SECURITY_DISABLED: "false"
+      OAUTH_ISSUER_URI: "http://keycloak:8080/realms/shop"
+      OAUTH_JWK_SET_URI: "http://keycloak:8080/realms/shop/protocol/openid-connect/certs"
       SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
     restart: unless-stopped
 
@@ -186,7 +190,9 @@ services:
       SPRING_DATASOURCE_PASSWORD: "orders"
       SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
       STORE_SERVICE_URL: "http://store-service:8081"
-      SECURITY_DISABLED: "true"
+      SECURITY_DISABLED: "false"
+      OAUTH_ISSUER_URI: "http://keycloak:8080/realms/shop"
+      OAUTH_JWK_SET_URI: "http://keycloak:8080/realms/shop/protocol/openid-connect/certs"
     restart: unless-stopped
 
   api-gateway:
@@ -204,7 +210,9 @@ services:
       SERVER_PORT: "8080"
       SPRING_REDIS_HOST: "redis"
       SPRING_REDIS_PORT: "6379"
-      SPRING_PROFILES_ACTIVE: "insecure"
+      SPRING_PROFILES_ACTIVE: "secure"
+      OAUTH_ISSUER_URI: "http://keycloak:8080/realms/shop"
+      OAUTH_JWK_SET_URI: "http://keycloak:8080/realms/shop/protocol/openid-connect/certs"
     restart: unless-stopped
 
   web-app:
