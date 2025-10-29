@@ -1,50 +1,117 @@
 {
   "realm": "shop",
   "enabled": true,
-
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "verifyEmail": false,
+  "attributes": {
+    "frontendUrl": "http://localhost:8085"
+  },
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Administrator role"
+      },
+      {
+        "name": "CUSTOMER",
+        "description": "Customer role"
+      }
+    ]
+  },
   "clients": [
     {
       "clientId": "frontend",
-      "protocol": "openid-connect",
+      "name": "frontend",
+      "enabled": true,
       "publicClient": true,
+      "protocol": "openid-connect",
       "directAccessGrantsEnabled": true,
-      "redirectUris": ["http://localhost:5173/*"],
-      "webOrigins": ["*"]
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "bearerOnly": false,
+      "rootUrl": "",
+      "baseUrl": "",
+      "redirectUris": [
+        "*"
+      ],
+      "webOrigins": [
+        "*"
+      ],
+      "fullScopeAllowed": true,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
     },
     {
-      "clientId": "api-gateway",
+      "clientId": "svc-gateway",
+      "name": "svc-gateway",
+      "enabled": true,
       "protocol": "openid-connect",
       "publicClient": false,
-      "bearerOnly": true
+      "bearerOnly": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": [],
+      "webOrigins": [],
+      "secret": "s3cr3t-svc-gateway"
     }
   ],
-
-  "roles": {
-    "realm": [
-      { "name": "ROLE_ADMIN", "description": "Administrator role", "composite": false },
-      { "name": "ROLE_CUSTOMER", "description": "Customer role", "composite": false }
-    ],
-    "client": { }
-  },
-
   "users": [
     {
       "username": "admin1",
       "enabled": true,
       "emailVerified": true,
-      "credentials": [
-        { "type": "password", "value": "admin1", "temporary": false }
+      "firstName": "Admin",
+      "lastName": "One",
+      "email": "admin1@example.com",
+      "realmRoles": [
+        "ADMIN"
       ],
-      "realmRoles": ["ROLE_ADMIN"]
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin1",
+          "temporary": false
+        }
+      ]
     },
     {
       "username": "customer1",
       "enabled": true,
       "emailVerified": true,
-      "credentials": [
-        { "type": "password", "value": "customer1", "temporary": false }
+      "firstName": "Customer",
+      "lastName": "One",
+      "email": "customer1@example.com",
+      "realmRoles": [
+        "CUSTOMER"
       ],
-      "realmRoles": ["ROLE_CUSTOMER"]
+      "credentials": [
+        {
+          "type": "password",
+          "value": "customer1",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "service-account-svc-gateway",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Service",
+      "lastName": "Account",
+      "realmRoles": [
+        "ADMIN"
+      ],
+      "credentials": []
     }
   ]
 }

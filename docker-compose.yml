@@ -70,6 +70,10 @@ services:
       KC_DB_PASSWORD: keycloak
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HOSTNAME_URL: "http://localhost:8085"
+      KC_HOSTNAME_ADMIN_URL: "http://localhost:8085"
+      VITE_KEYCLOAK_REALM: "shop"        # ← ЭТОГО НЕ ХВАТАЛО
+      VITE_KEYCLOAK_CLIENT: "frontend"
     ports: ["8085:8080"]
     volumes:
       - ./keycloak/realm-export:/opt/keycloak/data/import
